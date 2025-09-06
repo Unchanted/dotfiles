@@ -1,0 +1,101 @@
+## Navigation (lalt - ...)
+# Space Navigation (four spaces per display): lalt - {1, 2, 3, 4}
+lalt - 1 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[1]"; and yabai -m space --focus $SPACES[1]
+lalt - 2 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[2]"; and yabai -m space --focus $SPACES[2]
+lalt - 3 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[3]"; and yabai -m space --focus $SPACES[3]
+lalt - 4 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[4]"; and yabai -m space --focus $SPACES[4]
+lalt - 5 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[5]"; and yabai -m space --focus $SPACES[5]
+
+# Window Navigation (through display borders): lalt - {h, j, k, l}
+lalt - h     : yabai -m window --focus west; or yabai -m display --focus west
+lalt - j     : yabai -m window --focus south; or yabai -m display --focus south
+lalt - k     : yabai -m window --focus north; or yabai -m display --focus north
+lalt - l     : yabai -m window --focus east; or yabai -m display --focus east
+
+# Extended Window Navigation: lalt - {;, '}
+lalt - 0x29 : yabai -m window --focus first
+lalt - 0x27 : yabai -m window --focus last
+
+# Float / Unfloat window: lalt - space
+lalt - space : yabai -m window --toggle float
+
+# Make window zoom to fullscreen: shift + lalt - f
+shift + lalt - f : yabai -m window --toggle zoom-fullscreen
+
+# Make window zoom to parent node: lalt - f
+lalt - f : yabai -m window --toggle zoom-parent
+
+## Window Movement (shift + lalt - ...)
+# Moving windows in spaces: shift + lalt - {j, k, l, ö}
+shift + lalt - h : yabai -m window --warp west; or begin; yabai -m window --display west; and yabai -m display --focus west; and yabai -m window --warp last; end; or yabai -m window --move rel:-10:0
+shift + lalt - j : yabai -m window --warp south; or begin; yabai -m window --display south; and yabai -m display --focus south; end; or yabai -m window --move rel:0:10
+shift + lalt - k : yabai -m window --warp north; or begin; yabai -m window --display north; and yabai -m display --focus north; end; or yabai -m window --move rel:0:-10
+shift + lalt - l : yabai -m window --warp east; or begin; yabai -m window --display east; and yabai -m display --focus east; and yabai -m window --warp first; end; or yabai -m window --move rel:10:0
+
+# Toggle split orientation of the selected windows node: shift + lalt - s
+shift + lalt - s : yabai -m window --toggle split
+
+# Moving windows between spaces: shift + lalt - {1, 2, 3, 4, p, n } (Assumes 4 Spaces Max per Display)
+shift + lalt - 1 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[1]"; \
+                   and yabai -m window --space $SPACES[1]
+
+shift + lalt - 2 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[2]"; \
+                   and yabai -m window --space $SPACES[2]
+
+shift + lalt - 3 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[3]"; \
+                   and yabai -m window --space $SPACES[3]
+
+shift + lalt - 4 : set SPACES (yabai -m query --displays --display | jq '.spaces[]'); and test -n "$SPACES[4]"; \
+                   and yabai -m window --space $SPACES[4]
+
+shift + lalt - p : yabai -m window --space prev; and yabai -m space --focus prev
+shift + lalt - n : yabai -m window --space next; and yabai -m space --focus next
+
+# Mirror Space on X and Y Axis: shift + lalt - {x, y}
+shift + lalt - x : yabai -m space --mirror x-axis
+shift + lalt - y : yabai -m space --mirror y-axis
+
+## Stacks (shift + ctrl - ...)
+# Add the active window to the window or stack to the {direction}: shift + ctrl - {j, k, l, ö}
+shift + ctrl - h : yabai -m window west --stack (yabai -m query --windows --window | jq -r '.id')
+shift + ctrl - j : yabai -m window south --stack (yabai -m query --windows --window | jq -r '.id')
+shift + ctrl - k : yabai -m window north --stack (yabai -m query --windows --window | jq -r '.id')
+shift + ctrl - l : yabai -m window east --stack (yabai -m query --windows --window | jq -r '.id')
+
+# Stack Navigation: shift + ctrl - {n, p}
+shift + ctrl - n : yabai -m window --focus stack.next
+shift + ctrl - p : yabai -m window --focus stack.prev
+
+## Resize (ctrl + lalt - ...)
+# Resize windows: ctrl + lalt - {j, k, l, ö}
+ctrl + lalt - h     : yabai -m window --resize right:-100:0; or yabai -m window --resize left:-100:0
+ctrl + lalt - j     : yabai -m window --resize bottom:0:100; or yabai -m window --resize top:0:100
+ctrl + lalt - k     : yabai -m window --resize bottom:0:-100; or yabai -m window --resize top:0:-100
+ctrl + lalt - l     : yabai -m window --resize right:100:0; or yabai -m window --resize left:100:0
+
+# Equalize size of windows: ctrl + lalt - e
+ctrl + lalt - e : yabai -m space --balance
+
+# Enable / Disable gaps in current workspace: ctrl + lalt - g
+ctrl + lalt - g : yabai -m space --toggle padding; yabai -m space --toggle gap
+
+## Insertion (shift + ctrl + lalt - ...)
+# Set insertion point for focused container: shift + ctrl + lalt - {j, k, l, ö, s}
+shift + ctrl + lalt - h : yabai -m window --insert west
+shift + ctrl + lalt - j : yabai -m window --insert south
+shift + ctrl + lalt - k : yabai -m window --insert north
+shift + ctrl + lalt - l : yabai -m window --insert east
+shift + ctrl + lalt - s : yabai -m window --insert stack
+
+# New window in hor./ vert. splits for all applications with yabai
+lalt - s : yabai -m window --insert east; skhd -k "cmd - n"
+lalt - v : yabai -m window --insert south; skhd -k "cmd - n"
+
+# Toggle sketchybar
+shift + lalt - space : sketchybar --bar hidden=toggle
+
+# Toggle window opacity: lalt - o
+lalt - o : fish -c 'if test (yabai -m config normal_window_opacity) = "1.0000"; yabai -m config normal_window_opacity 0.8; else; yabai -m config normal_window_opacity 1.0; end'
+
+# yabai & skhd --restart-service
+ctrl + alt - r : fish -i -c "yabai --restart-service && skhd --restart-service"
